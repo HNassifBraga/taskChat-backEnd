@@ -3,14 +3,14 @@
 
 import jwt from 'jsonwebtoken';
 import { randomInt } from 'crypto';
-import {UserRepository, CompanyRepository, TaskRepository, ChatRepositorie} from './repositories'
-import type {CreateCompanyDTO, UpdateCompanyDTO} from './interfaces/interfacesCompany'
+import {UserRepository, CompanyRepository, TaskRepository, ChatRepositorie} from './repositories.js'
+import type {CreateCompanyDTO, UpdateCompanyDTO} from './interfaces/interfacesCompany.js'
 import { hash, compareSync } from 'bcrypt';
-import type { Cookies, CreateUserDTO, cleanUser } from './interfaces/interfacesUser';
-import { AppError } from './errors/AppError';
-import { auditService } from './audits/auditService';
-import { taskEvents } from './server/taskEvents';
-import { EmailService } from './services/emailService';
+import type { Cookies, CreateUserDTO, cleanUser } from './interfaces/interfacesUser.js';
+import { AppError } from './errors/AppError.js';
+import { auditService } from './audits/auditService.js';
+import { taskEvents } from './server/taskEvents.js';
+import { EmailService } from './services/emailService.js';
 
  // Nível de segurança/complexidade
 
@@ -316,7 +316,7 @@ export class UserService{
             role:string;
             status:string;
         }[];
-        users.map((user)=>{
+        users.map((user:any)=>{
             const u = {id:user.id, nome:user.nome, email:user.email, companyId:user.companyId, cpf:user.cpf, createdAt:user.createdAt, idade:user.idade, role:user.role, status:user.status};
             obj.push(u);
         })
@@ -412,7 +412,7 @@ export class UserService{
     {
         const users = await this.userRepository.activeUsersInCompany(companyId);
         const cleanUser:cleanUser[] = [];
-        users.map((u)=>{
+        users.map((u:any)=>{
             const obj = { nome:u.nome, email:u.email, cpf:u.cpf, idade:u.idade, role:u.role,id:u.id};
             cleanUser.push(obj);
         })
@@ -424,7 +424,7 @@ export class UserService{
     {
         const users = await this.userRepository.offUsersInCompany(companyId);
         const cleanUser:cleanUser[] = [];
-        users.map((u)=>{
+        users.map((u:any)=>{
             const obj = { nome:u.nome, email:u.email, cpf:u.cpf, idade:u.idade, role:u.role, id:u.id};
             cleanUser.push(obj);
         });
@@ -559,17 +559,23 @@ export class CompanyService{
             throw new AppError('Permissões insuficientes', 403, 'FORBIDDEN');
         }
 
-        const dataWithCompanyId = {
+        const dataWithCompanyId: Partial<Omit<UpdateCompanyDTO, 'ownerId'>> & {id:number} = {
             ...data,
             id: requester.companyId,
         };
 
-        const cnpj = await this.companyRepository.isUniqueNot('cnpj', dataWithCompanyId.cnpj!, dataWithCompanyId.id);
-        if(cnpj) throw new Error('Outra empresa com esse cnpj já existe');
-        const email = await this.companyRepository.isUniqueNot('email', dataWithCompanyId.email!, dataWithCompanyId.id);
-        if(email) throw new Error('Outra empresa com esse email já existe');
-        const telefone = await this.companyRepository.isUniqueNot('telefone', dataWithCompanyId.telefone!,dataWithCompanyId.id);
-        if(telefone) throw new Error('Outra empresa com esse telefone já existe');
+        if(dataWithCompanyId.cnpj) {
+            const cnpj = await this.companyRepository.isUniqueNot('cnpj', dataWithCompanyId.cnpj, dataWithCompanyId.id);
+            if(cnpj) throw new Error('Outra empresa com esse cnpj já existe');
+        }
+        if(dataWithCompanyId.email) {
+            const email = await this.companyRepository.isUniqueNot('email', dataWithCompanyId.email, dataWithCompanyId.id);
+            if(email) throw new Error('Outra empresa com esse email já existe');
+        }
+        if(dataWithCompanyId.telefone) {
+            const telefone = await this.companyRepository.isUniqueNot('telefone', dataWithCompanyId.telefone, dataWithCompanyId.id);
+            if(telefone) throw new Error('Outra empresa com esse telefone já existe');
+        }
         const company = await this.companyRepository.updateCompany(dataWithCompanyId);
         await auditService.createLog({
             userId: requester.id,
@@ -592,7 +598,7 @@ export class chatService{
             const chat =await this.chatRep.createChat(nome, companyId, tipo);
             const msgs:{userId:number, content:string }[] = [];
             if(!chat.message)return;
-            chat.message.map((msg)=>{
+            chat.message.map((msg:any   )=>{
                 const obj = {userId:msg.userId, content:msg.content, data:msg.createdAt};
                 msgs.push(obj);
             })

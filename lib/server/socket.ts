@@ -1,9 +1,9 @@
-import { AUTH_COOKIE_NAME, UserService } from "../services";
+import { AUTH_COOKIE_NAME, UserService } from "../services.js";
 import { Server as HttpServer} from "http";
 import { Server, Socket } from 'socket.io';
 import cookie from 'cookie';
-import { chatService } from "../services";
-import { taskEvents } from './taskEvents';
+import { chatService } from "../services.js";
+import { taskEvents } from './taskEvents.js';
 interface AuthenticatedSocket extends Socket {
   userId?: number;
   companyId?: number | null;
@@ -34,7 +34,7 @@ export function setupSocket(httpServer:HttpServer)
 
    const onlineUsers = new Map<number, string>();
 
-   taskEvents.on('taskCreatedChatMessage', (message) => {
+   taskEvents.on('taskCreatedChatMessage', (message:any) => {
         io.to(message.roomId).emit('receive-private-message', {
             content: message.content,
             userId: message.userId,
@@ -87,7 +87,7 @@ export function setupSocket(httpServer:HttpServer)
             const privateRoomId = `dm_${sortedIds[0]}_${sortedIds[1]}`;//da um nome ao chatRoom
             try{
                 const targetUser = await userService.getCompanyUsers(socketCompanyId);
-                if(!targetUser.some((user) => user.id === targetUserId)){
+                if(!targetUser.some((user:any) => user.id === targetUserId)){
                     return socket.emit('chat-error', {message:'Sem permissão para esse chat'});
                 }
                 const chatMessages = await createChat(privateRoomId, socketCompanyId)

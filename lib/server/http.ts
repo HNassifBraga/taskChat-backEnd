@@ -4,10 +4,10 @@
 
 import http from 'http';
 import express from 'express';
-import {router} from '../routes';
+import {router} from '../routes.js';
 import cors from 'cors';
 import cookieParser from 'cookie-parser'; 
-import { setupSocket } from './socket';
+import { setupSocket } from './socket.js';
 
 const app = express();
 app.use(cookieParser())
@@ -22,7 +22,7 @@ app.use(router);
 const server = http.createServer(app);
 const io = setupSocket(server)
 // console.log('something')
-const port = 3000
+const port = process.env.PORT || 3000;
 
 server.listen(port,()=>{
     console.log(`app listening on port ${port}`);

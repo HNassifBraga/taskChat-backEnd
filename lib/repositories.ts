@@ -1,9 +1,9 @@
 // repositories -> camada que acessa os dados
 
 
-import { prisma } from '../src/database'
-import type { CreateUserDTO, UpdateData } from './interfaces/interfacesUser';
-import type { CreateCompanyDTO, UpdateCompanyDTO} from './interfaces/interfacesCompany';
+import { prisma } from '../src/database.js'
+import type { CreateUserDTO, UpdateData } from './interfaces/interfacesUser.js';
+import type { CreateCompanyDTO, UpdateCompanyDTO} from './interfaces/interfacesCompany.js';
 
 interface LoginSecurityData {
     failedLoginAttempts:number;
