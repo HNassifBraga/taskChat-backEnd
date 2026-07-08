@@ -14,6 +14,9 @@ RUN npm run build
 FROM node:20-alpine
 WORKDIR /app
 
+# Garante cookies de produção (sameSite=none + secure) para funcionar cross-site
+ENV NODE_ENV=production
+
 COPY package*.json ./
 RUN npm install --omit=dev
 
