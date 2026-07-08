@@ -1,0 +1,1 @@
+{"version":3,"file":"taskEvents.d.ts","sourceRoot":"","sources":["../../../lib/server/taskEvents.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,MAAM,QAAQ,CAAC;AAEtC,UAAU,sBAAsB;IAC9B,MAAM,EAAE,MAAM,CAAC;IACf,MAAM,EAAE,MAAM,CAAC;IACf,OAAO,EAAE,MAAM,CAAC;IAChB,SAAS,EAAE,IAAI,CAAC;CACjB;AAED,eAAO,MAAM,UAAU;4BACG,CAAC,sBAAsB,CAAC;EAC9C,CAAC"}

@@ -3,12 +3,12 @@
 // formata e envia a resposta http apropriada
 // ). Se o campo nome não for enviado, o Controller nem deixa a requisição passar para o Service; ele já retorna um erro 400 Bad Request imediatamente.
 import {  type Request, type Response } from 'express';
-import {AUTH_COOKIE_NAME, UserService, CompanyService,  TaskService, chatService} from './services';
-import { tratamentoErroZod} from './zod/zodError';
-import {createCompanyScheme, vincularCompany, updateCompanyScheme} from './zod/zodCompany'
-import { createUserScheme, loginScheme, requestPasswordResetScheme, resetPasswordScheme, verifyLoginCodeScheme } from './zod/zodUser';
-import { createTaskSchema, getTasksSchema, updateTaskStatusSchema } from './zod/zodTask';
-import { AppError } from './errors/AppError';
+import {AUTH_COOKIE_NAME, UserService, CompanyService,  TaskService, chatService} from './services.js';
+import { tratamentoErroZod} from './zod/zodError.js';
+import {createCompanyScheme, vincularCompany, updateCompanyScheme} from './zod/zodCompany.js'
+import { createUserScheme, loginScheme, requestPasswordResetScheme, resetPasswordScheme, verifyLoginCodeScheme } from './zod/zodUser.js';
+import { createTaskSchema, getTasksSchema, updateTaskStatusSchema } from './zod/zodTask.js';
+import { AppError } from './errors/AppError.js';
 
 const isZodError = (error: unknown): boolean => {
     return Boolean(

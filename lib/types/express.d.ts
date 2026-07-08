@@ -1,4 +1,4 @@
-import type { JwtPayload } from '../interfaces/interfacesUser';
+import type { JwtPayload } from '../interfaces/interfacesUser.js';
 
 declare global {
   namespace Express {

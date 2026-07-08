@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import type { JwtPayload } from '../interfaces/interfacesUser';
-import { AUTH_COOKIE_NAME } from '../services';
+import type { JwtPayload } from '../interfaces/interfacesUser.js';
+import { AUTH_COOKIE_NAME } from '../services.js';
 
 export const authMiddleware = (
   req: Request,

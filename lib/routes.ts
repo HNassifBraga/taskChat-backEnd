@@ -2,11 +2,11 @@
 // Define os endpoints da api. A ideia é mapear a url e o metodo http para o controller correspondente
 
 import { Router } from "express";
-import { UserController, CompanyControler, ChatController, TaskController } from "./controllers";
+import { UserController, CompanyControler, ChatController, TaskController } from "./controllers.js";
 
 import type { Request, Response } from 'express';
-import { authMiddleware } from './middlewares/authMiddleware';
-import { permissionMiddleware } from './middlewares/permissionMiddleware';
+import { authMiddleware } from './middlewares/authMiddleware.js';
+import { permissionMiddleware } from './middlewares/permissionMiddleware.js';
 
 
 const router = Router();
