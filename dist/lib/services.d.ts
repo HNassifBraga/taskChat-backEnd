@@ -115,7 +115,7 @@ export declare class UserService {
         options: {
             httpOnly: boolean;
             secure: boolean;
-            sameSite: "strict";
+            sameSite: "none" | "lax";
             maxAge: number;
         };
     }>;
@@ -124,7 +124,7 @@ export declare class UserService {
         options: {
             httpOnly: boolean;
             secure: boolean;
-            sameSite: "strict";
+            sameSite: "none" | "lax";
         };
     };
     decodeToken(token: unknown): Cookies;

@@ -367,13 +367,14 @@ export class UserService{
         process.env.JWT_SECRET as string,
         {expiresIn:'1d'});
 
+        const isProduction = process.env.NODE_ENV === 'production';
         return{name:AUTH_COOKIE_NAME,
             value:token,
             options:
             {
             httpOnly:true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite:'strict' as const,
+            secure: isProduction,
+            sameSite: isProduction ? 'none' as const : 'lax' as const,
             maxAge:1000*60*60*24
             }
         }
@@ -381,12 +382,13 @@ export class UserService{
 
     resetCookies()
     {
+        const isProduction = process.env.NODE_ENV === 'production';
         return{name:AUTH_COOKIE_NAME,
             options:
             {
             httpOnly:true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite:'strict' as const,
+            secure: isProduction,
+            sameSite: isProduction ? 'none' as const : 'lax' as const,
             }
         }
     }

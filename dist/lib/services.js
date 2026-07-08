@@ -253,22 +253,24 @@ export class UserService {
             companyId: result.companyId,
             role: result.role,
         }, process.env.JWT_SECRET, { expiresIn: '1d' });
+        const isProduction = process.env.NODE_ENV === 'production';
         return { name: AUTH_COOKIE_NAME,
             value: token,
             options: {
                 httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict',
+                secure: isProduction,
+                sameSite: isProduction ? 'none' : 'lax',
                 maxAge: 1000 * 60 * 60 * 24
             }
         };
     }
     resetCookies() {
+        const isProduction = process.env.NODE_ENV === 'production';
         return { name: AUTH_COOKIE_NAME,
             options: {
                 httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict',
+                secure: isProduction,
+                sameSite: isProduction ? 'none' : 'lax',
             }
         };
     }
