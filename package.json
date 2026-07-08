@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --exec tsx lib/server/http.ts"
+    "dev": "nodemon --exec tsx lib/server/http.ts",
+    "build": "tsc",
+    "start": "node dist/lib/server/http.js"
   },
   "keywords": [],
   "author": "",
